@@ -1,145 +1,187 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cidadão Conectado e Seguro | UCSal - Projeto de Extensão</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cidadão Conectado e Seguro | Projeto de Extensão UCSal</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Cabeçalho Institucional UCSal -->
-  <header class="academic-header">
-    <div class="container header-content">
-      <div class="ucsal-logo-box">
-        <img src="brasao-ucsal.png" alt="Brasão Oficial UCSal" class="ucsal-brasao-img">
-        <div class="ucsal-titles">
-          <span class="ucsal-sigla">UCSal</span>
-          <span class="ucsal-nome">Universidade Católica do Salvador</span>
+  <!-- Cabeçalho Institucional -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="brasao-ucsal.png" alt="Brasão UCSal" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-title">UCSal</span>
+          <span class="brand-subtitle">Universidade Católica do Salvador</span>
         </div>
       </div>
-
       <div class="student-badge">
-        <span class="badge-tag">Projeto de Extensão • ADS</span>
-        <p class="student-name"><strong>Desenvolvedor:</strong> Adriano Lopes Bonfim Pinto</p>
-        <p class="student-id">Matrícula: 200041013 | Lauro de Freitas - BA</p>
+        <span class="badge-tag">PROJETO DE EXTENSÃO • ADS</span>
+        <p><strong>Desenvolvedor:</strong> Adriano Lopes Bonfim Pinto</p>
+        <p>Matrícula: 200041013 | Lauro de Freitas - BA</p>
       </div>
     </div>
   </header>
 
   <!-- Hero Section -->
   <section class="hero">
-    <div class="container">
-      <div class="hero-pill">🛡️ Tecnologia Social & Segurança da Informação</div>
+    <div class="container hero-inner">
+      <span class="hero-pill">🛡️ Tecnologia Social &amp; Segurança da Informação</span>
       <h1>Cidadão Conectado e Seguro</h1>
-      <p class="hero-subtitle">
-        Plataforma interativa de prevenção contra engenharia social, fraudes via Pix e phishing digital. 
+      <p class="hero-desc">
+        Plataforma interativa de prevenção contra engenharia social, fraudes via Pix e phishing digital.
         Teste seus conhecimentos, analise links suspeitos e proteja seus dados.
       </p>
       <div class="hero-actions">
         <a href="#simulador" class="btn btn-primary">Iniciar Simulador de Golpes</a>
-        <a href="#analisador" class="btn btn-secondary">Verificar Link Suspeito</a>
+        <a href="#inspetor" class="btn btn-outline-light">Verificar Link Suspeito</a>
       </div>
     </div>
   </section>
 
-  <!-- Navegação Rápida -->
-  <nav class="quick-nav">
-    <div class="container nav-links">
+  <!-- Barra de Navegação Rápida -->
+  <nav class="quick-nav" aria-label="Navegação entre módulos">
+    <div class="container quick-nav-inner">
       <a href="#simulador">1. Simulador Prático</a>
-      <a href="#analisador">2. Inspetor de Links</a>
+      <a href="#inspetor">2. Inspetor de Links</a>
       <a href="#checklist">3. Checklist de Blindagem</a>
       <a href="#emergencia">4. Plano de Emergência</a>
-      <a href="#metodologia">5. Sobre o Projeto</a>
+      <a href="#sobre">5. Sobre o Projeto</a>
     </div>
   </nav>
 
-  <main class="container main-grid">
+  <!-- Conteúdo Principal -->
+  <main class="container main-content">
 
-    <!-- Módulo 1: Simulador de Golpes -->
-    <section id="simulador" class="card-module">
-      <div class="module-header">
-        <div>
-          <span class="step-badge">Módulo 01 • Diagnóstico Interativo</span>
-          <h2>Simulador de Engenharia Social</h2>
-          <p>Analise mensagens reais adaptadas e decida se são seguras ou tentativas de fraude.</p>
+    <!-- MÓDULO 01: Simulador de Engenharia Social -->
+    <section id="simulador" class="card">
+      <div class="card-header-row">
+        <span class="module-pill">Módulo 01 • Diagnóstico Interativo</span>
+        <span class="score-pill" id="placarSimulador">Pontuação: 0/4</span>
+      </div>
+      <h2>Simulador de Engenharia Social</h2>
+      <p class="card-subtitle">
+        Analise mensagens reais adaptadas e decida se são seguras ou tentativas de fraude.
+      </p>
+
+      <div id="areaCenario">
+        <div class="scenario-box">
+          <span class="scenario-context" id="cenarioContexto"></span>
+          <p class="scenario-text" id="cenarioTexto"></p>
         </div>
-        <div class="score-pill" id="quiz-score">Pontuação: 0 / 4</div>
+
+        <div class="btn-group" id="botoesResposta">
+          <button type="button" class="btn btn-danger-soft" onclick="responderCenario(true)">
+            🚨 É Golpe / Fraude
+          </button>
+          <button type="button" class="btn btn-success-soft" onclick="responderCenario(false)">
+            ✅ Mensagem Legítima
+          </button>
+        </div>
+
+        <div id="feedbackCenario" class="feedback-box hidden" role="alert">
+          <strong id="feedbackTitulo"></strong>
+          <p id="feedbackExplicacao"></p>
+          <button type="button" class="btn btn-primary btn-sm" id="btnProximo" onclick="proximoCenario()">
+            Próximo Cenário →
+          </button>
+        </div>
       </div>
 
-      <div id="quiz-container" class="quiz-box">
-        <!-- Renderizado dinamicamente via script.js -->
+      <div id="resultadoFinalSimulador" class="final-box hidden">
+        <h3 id="tituloResultadoFinal"></h3>
+        <p id="textoResultadoFinal"></p>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" onclick="copiarComprovante()">
+            📋 Copiar Comprovante de Conclusão
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="reiniciarSimulador()">
+            🔄 Refazer Simulador
+          </button>
+        </div>
+        <span id="avisoCopia" class="copy-status"></span>
       </div>
     </section>
 
-    <!-- Módulo 2: Inspetor Heurístico de Links e Mensagens -->
-    <section id="analisador" class="card-module">
-      <div class="module-header">
-        <div>
-          <span class="step-badge">Módulo 02 • Ferramenta Preventiva</span>
-          <h2>Inspetor de Links e Mensagens</h2>
-          <p>Cole uma URL ou texto recebido no WhatsApp/SMS para detectar sinais de risco.</p>
-        </div>
+    <!-- MÓDULO 02: Inspetor de Links e Mensagens -->
+    <section id="inspetor" class="card">
+      <div class="card-header-row">
+        <span class="module-pill">Módulo 02 • Ferramenta Preventiva</span>
+      </div>
+      <h2>Inspetor de Links e Mensagens</h2>
+      <p class="card-subtitle">
+        Cole uma URL ou texto recebido no WhatsApp/SMS para detectar sinais de risco.
+      </p>
+
+      <label for="mensagemInput" class="sr-only">Cole o link ou mensagem suspeita</label>
+      <textarea
+        id="mensagemInput"
+        rows="3"
+        placeholder="Ex: http://atualize-seu-pix-banco.xyz ou 'Oi mãe troquei de número me faz um pix urgente...'"
+      ></textarea>
+
+      <div class="btn-group">
+        <button type="button" class="btn btn-primary" onclick="analisarMensagem()">
+          Analisar Risco Agora
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="preencherExemploGolpe()">
+          Testar Exemplo de Golpe
+        </button>
+        <button type="button" class="btn btn-ghost" onclick="limparInspetor()">
+          Limpar
+        </button>
       </div>
 
-      <div class="analyzer-form">
-        <textarea id="input-suspeito" rows="3" placeholder="Ex: http://atualize-seu-pix-banco.xyz ou 'Oi mãe troquei de número me faz um pix urgente...'"></textarea>
-        <div class="analyzer-buttons">
-          <button id="btn-analisar" class="btn btn-primary">Analisar Risco Agora</button>
-          <button id="btn-exemplo-golpe" class="btn btn-outline">Testar Exemplo de Golpe</button>
-          <button id="btn-limpar" class="btn btn-ghost">Limpar</button>
-        </div>
-      </div>
-
-      <div id="resultado-analise" class="analysis-result hidden"></div>
+      <div id="resultadoInspetor" class="inspector-result hidden" role="region" aria-live="polite"></div>
     </section>
 
-    <!-- Módulo 3: Checklist Interativo -->
-    <section id="checklist" class="card-module">
-      <div class="module-header">
-        <div>
-          <span class="step-badge">Módulo 03 • Ação Imediata</span>
-          <h2>Checklist de Blindagem Digital</h2>
-          <p>Marque as medidas de segurança que você já ativou nas suas contas.</p>
-        </div>
+    <!-- MÓDULO 03: Checklist de Blindagem Digital -->
+    <section id="checklist" class="card">
+      <div class="card-header-row">
+        <span class="module-pill">Módulo 03 • Ação Imediata</span>
         <div class="progress-wrapper">
-          <span id="progress-text">0% Protegido</span>
-          <div class="progress-bar">
-            <div id="progress-fill" class="progress-fill"></div>
+          <span id="textoProgresso" class="progress-label">0% Protegido</span>
+          <div class="progress-track">
+            <div id="barraProgresso" class="progress-fill" style="width: 0%;"></div>
           </div>
         </div>
       </div>
+      <h2>Checklist de Blindagem Digital</h2>
+      <p class="card-subtitle">
+        Marque as medidas de segurança que você já ativou nas suas contas.
+      </p>
 
-      <div class="checklist-items" id="checklist-container">
-        <label class="check-card">
-          <input type="checkbox" class="security-check">
-          <div class="check-info">
+      <div class="checklist-list" id="listaChecklist">
+        <label class="check-item">
+          <input type="checkbox" data-check="2fa_whatsapp" onchange="atualizarChecklist()" />
+          <div class="check-content">
             <strong>Autenticação em Duas Etapas (2FA) no WhatsApp</strong>
             <span>Ativar o PIN de 6 dígitos em Configurações &gt; Conta &gt; Confirmação em duas etapas.</span>
           </div>
         </label>
 
-        <label class="check-card">
-          <input type="checkbox" class="security-check">
-          <div class="check-info">
+        <label class="check-item">
+          <input type="checkbox" data-check="limite_pix" onchange="atualizarChecklist()" />
+          <div class="check-content">
             <strong>Limite Diário e Noturno do Pix Configurado</strong>
             <span>Reduzir o valor máximo de transferência via Pix no aplicativo do banco para evitar perdas graves.</span>
           </div>
         </label>
 
-        <label class="check-card">
-          <input type="checkbox" class="security-check">
-          <div class="check-info">
+        <label class="check-item">
+          <input type="checkbox" data-check="pin_sim" onchange="atualizarChecklist()" />
+          <div class="check-content">
             <strong>Bloqueio de Senha no Chip (PIN do SIM Card)</strong>
             <span>Impede que criminosos coloquem seu chip em outro aparelho para roubar códigos SMS.</span>
           </div>
         </label>
 
-        <label class="check-card">
-          <input type="checkbox" class="security-check">
-          <div class="check-info">
+        <label class="check-item">
+          <input type="checkbox" data-check="chamada_video" onchange="atualizarChecklist()" />
+          <div class="check-content">
             <strong>Verificação de Chamada de Vídeo para Pedidos de Dinheiro</strong>
             <span>Nunca transferir valores para familiares que mudaram de número sem confirmar por voz ou vídeo.</span>
           </div>
@@ -147,60 +189,81 @@
       </div>
     </section>
 
-    <!-- Módulo 4: Protocolo de Emergência (Contenção de Danos) -->
-    <section id="emergencia" class="card-module emergency-module">
-      <div class="module-header">
-        <div>
-          <span class="step-badge emergency-badge">Módulo 04 • Resposta Imediata</span>
-          <h2>Caiu em um Golpe? Aja nos Primeiros 30 Minutos</h2>
-          <p>Siga este protocolo oficial para tentar bloquear valores transferidos e proteger seus documentos.</p>
-        </div>
+    <!-- MÓDULO 04: Plano de Emergência -->
+    <section id="emergencia" class="card card-emergency">
+      <div class="card-header-row">
+        <span class="module-pill module-pill-danger">Módulo 04 • Resposta Imediata</span>
       </div>
+      <h2>Caiu em um Golpe? Aja nos Primeiros 30 Minutos</h2>
+      <p class="card-subtitle">
+        Siga este protocolo oficial para tentar bloquear valores transferidos e proteger seus documentos.
+      </p>
 
       <div class="emergency-grid">
         <div class="emergency-step">
-          <div class="step-number">1</div>
-          <div>
-            <strong>Acione o MED (Mecanismo Especial de Devolução)</strong>
-            <p>Entre em contato imediatamente com o SAC/Ouvidoria do seu banco e solicite o bloqueio cautelar via <strong>MED do Banco Central</strong> para contestar o Pix fraudulento.</p>
+          <div class="step-header">
+            <span class="step-number">1</span>
+            <h3>Acione o MED (Mecanismo Especial de Devolução)</h3>
           </div>
+          <p>
+            Entre em contato imediatamente com o SAC/Ouvidoria do seu banco e solicite o bloqueio cautelar via
+            <strong>MED do Banco Central</strong> para contestar o Pix fraudulento.
+          </p>
         </div>
 
         <div class="emergency-step">
-          <div class="step-number">2</div>
-          <div>
-            <strong>Registre Boletim de Ocorrência Online</strong>
-            <p>Formalize o crime na <strong>Delegacia Virtual da Bahia</strong> (delegaciavirtual.sinesp.gov.br) anexando comprovantes do Pix, prints das conversas e números usados.</p>
+          <div class="step-header">
+            <span class="step-number">2</span>
+            <h3>Registre Boletim de Ocorrência Online</h3>
           </div>
+          <p>
+            Formalize o crime na
+            <a href="https://delegaciavirtual.sinesp.gov.br" target="_blank" rel="noopener noreferrer" class="emergency-link">
+              <strong>Delegacia Virtual da Bahia</strong> ↗
+            </a>
+            anexando comprovantes do Pix, prints das conversas e números usados.
+          </p>
         </div>
 
         <div class="emergency-step">
-          <div class="step-number">3</div>
-          <div>
-            <strong>Bloqueie o Chip e Encerre Sessões Ativas</strong>
-            <p>Se houve roubo ou clonagem, ligue para a operadora para bloquear o IMEI/chip e ative a confirmação em duas etapas no WhatsApp em outro aparelho.</p>
+          <div class="step-header">
+            <span class="step-number">3</span>
+            <h3>Bloqueie o Chip e Encerre Sessões Ativas</h3>
           </div>
+          <p>
+            Se houve roubo ou clonagem, ligue para a operadora para bloquear o IMEI/chip e ative a confirmação
+            em duas etapas no WhatsApp em outro aparelho.
+          </p>
         </div>
 
         <div class="emergency-step">
-          <div class="step-number">4</div>
-          <div>
-            <strong>Consulte Contas Abertas no Registrato (BCB)</strong>
-            <p>Acesse o portal <strong>Registrato do Banco Central</strong> (via conta Gov.br) para verificar se criminosos abriram contas ou chaves Pix em seu CPF.</p>
+          <div class="step-header">
+            <span class="step-number">4</span>
+            <h3>Consulte Contas Abertas no Registrato (BCB)</h3>
           </div>
+          <p>
+            Acesse o portal
+            <a href="https://registrato.bcb.gov.br" target="_blank" rel="noopener noreferrer" class="emergency-link">
+              <strong>Registrato do Banco Central</strong> ↗
+            </a>
+            (via conta Gov.br) para verificar se criminosos abriram contas ou chaves Pix em seu CPF.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- Módulo 5: Ficha Técnica Acadêmica -->
-    <section id="metodologia" class="card-module academic-footer-card">
-      <span class="step-badge">Ficha Técnica • Extensão Universitária</span>
+    <!-- SEÇÃO 05: Ficha Técnica -->
+    <section id="sobre" class="card">
+      <div class="card-header-row">
+        <span class="module-pill">Ficha Técnica • Extensão Universitária</span>
+      </div>
       <h2>Sobre esta Solução Tecnológica (MVP)</h2>
-      <p>
-        Este Produto Mínimo Viável (MVP) foi desenvolvido como entrega prática da disciplina de Projeto de Extensão 
-        do curso de <strong>Análise e Desenvolvimento de Sistemas (UCSal)</strong>. O objetivo é democratizar a educação em 
-        cibersegurança por meio de aprendizagem ativa, permitindo que cidadãos identifiquem padrões de fraude digital 
-        antes de sofrerem prejuízos financeiros.
+      <p class="about-text">
+        Este Produto Mínimo Viável (MVP) foi desenvolvido como entrega prática da disciplina de Projeto de Extensão
+        do curso de <strong>Análise e Desenvolvimento de Sistemas (UCSal)</strong>. O objetivo é democratizar a
+        educação em cibersegurança por meio de aprendizagem ativa, permitindo que cidadãos identifiquem padrões
+        de fraude digital antes de sofrerem prejuízos financeiros. Toda a execução ocorre localmente no navegador
+        (<em>client-side</em>), garantindo privacidade total sem envio de dados a servidores externos.
       </p>
       <div class="tech-tags">
         <span>HTML5 Semântico</span>
@@ -213,10 +276,16 @@
 
   </main>
 
-  <footer class="site-footer">
+  <footer class="footer">
     <div class="container">
-      <p><strong>Cidadão Conectado e Seguro</strong> — Projeto de Extensão Universitária</p>
-      <p>Desenvolvido por <strong>Adriano Lopes Bonfim Pinto</strong> (Matrícula: 200041013) • UCSal — Universidade Católica do Salvador • 2026</p>
+      <p>
+        <strong>Adriano Lopes Bonfim Pinto</strong> • Matrícula 200041013 • Análise e Desenvolvimento de Sistemas (UCSal)
+      </p>
+      <p>
+        <a href="https://github.com/adrianolopesbp/Cidad-o-Conectado-e-Seguro" target="_blank" rel="noopener noreferrer">
+          Repositório Público no GitHub
+        </a>
+      </p>
     </div>
   </footer>
 
