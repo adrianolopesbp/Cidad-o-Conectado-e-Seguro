@@ -56,7 +56,15 @@ body {
   align-items: center;
   gap: 14px;
 }
-
+.ucsal-brasao-img {
+  height: 58px;
+  width: auto;
+  background-color: #FFFFFF;
+  padding: 4px 6px;
+  border-radius: 6px;
+  object-fit: contain;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
 .ucsal-titles {
   display: flex;
   flex-direction: column;
