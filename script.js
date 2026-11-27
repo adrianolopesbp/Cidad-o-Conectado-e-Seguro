@@ -1,30 +1,30 @@
-// ==========================================
-// 1. SIMULADOR DE ENGENHARIA SOCIAL (QUIZ)
-// ==========================================
+// =========================================================
+// MÓDULO 1: SIMULADOR DE ENGENHARIA SOCIAL
+// =========================================================
 const cenarios = [
   {
     canal: "WhatsApp • Número Desconhecido com Foto Familiar",
     mensagem: "Oi mãe/pai, meu celular caiu e quebrou a tela, esse aqui é meu número novo. Preciso pagar um boleto urgente hoje e meu app do banco não abre aqui, consegue fazer um Pix de R$ 850 e amanhã te devolvo?",
     ehGolpe: true,
-    explicacao: "GOLPE CLÁSSICO DO NOVO NÚMERO: Golpistas usam fotos públicas das redes sociais e criam urgência financeira. Sempre ligue por vídeo para o número antigo antes de transferir qualquer valor."
+    explicacao: "Clássico golpe do 'falso parente'. Golpistas pegam a foto do perfil da vítima, criam senso de urgência e pedem Pix para conta de terceiros. Sempre ligue para o número antigo ou faça chamada de vídeo antes de transferir."
   },
   {
-    canal: "SMS • Suposta Transportadora",
-    mensagem: "CORREIOS: Seu objeto internacional foi taxado na alfândega. Regularize em até 2 horas para evitar devolução: http://correios-taxa-urgente.xyz/pagar",
+    canal: "SMS • Suposta Central de Segurança Bancária",
+    mensagem: "CAIXA INFORMA: Compra de R$ 2.490,00 aprovada em seu cartão. Caso não reconheça, cancele imediatamente acessando: http://caixa-atendimento-seguro.xyz",
     ehGolpe: true,
-    explicacao: "PHISHING DE ENTREGA: Domínio falso (.xyz) e protocolo inseguro (http://). Os Correios utilizam exclusivamente o portal oficial 'correios.com.br' e nunca cobram taxas via links encurtados por SMS."
+    explicacao: "Tentativa de Phishing. Bancos nunca enviam links encurtados ou domínios terminados em '.xyz' por SMS para cancelar compras. Na dúvida, abra o aplicativo oficial do banco."
   },
   {
-    canal: "Aplicativo Oficial do Banco • Notificação Interna",
-    mensagem: "Para sua segurança, acesse a aba 'Meus Limites Pix' diretamente dentro do aplicativo do seu banco para revisar seus limites noturnos.",
+    canal: "E-mail Institucional • Autenticação Oficial",
+    mensagem: "Seu código de verificação de duas etapas foi solicitado. Nunca compartilhe este código com ninguém, nem mesmo com funcionários da empresa.",
     ehGolpe: false,
-    explicacao: "COMUNICAÇÃO SEGURA: A orientação não pede senha, não envia links externos e instrui o usuário a navegar diretamente dentro do aplicativo oficial."
+    explicacao: "Mensagem legítima de alerta de segurança. Ela não pede cliques em links externos nem solicita dados pessoais, apenas informa sobre o código que você mesmo pediu."
   },
   {
-    canal: "Ligação Telefônica • Falsa Central de Segurança",
-    mensagem: "Aqui é da Central de Fraudes do seu banco. Detectamos uma compra de R$ 2.400 no seu cartão. Para cancelar agora, preciso que você faça um Pix de estorno para a chave CNPJ da central.",
+    canal: "Instagram • Promoção de Pix Premiado",
+    mensagem: "PARABÉNS! Você foi selecionado no nosso Pix Solidário! Envie uma taxa de confirmação de R$ 50,00 via Pix agora e receba R$ 1.500,00 na hora na sua conta!",
     ehGolpe: true,
-    explicacao: "GOLPE DA FALSA CENTRAL: Nenhum banco solicita que o cliente faça um Pix para 'estornar' ou 'cancelar' uma compra suspeita. Desligue imediatamente e ligue de outro aparelho para o número no verso do cartão."
+    explicacao: "Golpe do 'Urubu do Pix' / falsa promoção. Nenhuma promoção legítima exige pagamento antecipado para liberar um prêmio."
   }
 ];
 
@@ -33,18 +33,27 @@ let pontuacao = 0;
 let respondeuAtual = false;
 
 const quizContainer = document.getElementById("quiz-container");
-const scoreDisplay = document.getElementById("quiz-score");
+const quizScoreEl = document.getElementById("quiz-score");
 
 function renderizarCenario() {
   if (indiceAtual >= cenarios.length) {
+    const nivel = pontuacao === cenarios.length
+      ? "Blindado (Alto nível de percepção de risco)"
+      : pontuacao >= 2
+      ? "Atenção Moderada (Requer revisão dos alertas)"
+      : "Vulnerável (Recomendado aplicar o Checklist imediatamente)";
+
     quizContainer.innerHTML = `
       <div class="scenario-card">
         <h3>Diagnóstico Concluído!</h3>
-        <p style="margin: 10px 0;">Você acertou <strong>${pontuacao} de ${cenarios.length}</strong> cenários de engenharia social.</p>
+        <p style="margin: 8px 0;">Pontuação obtida: <strong>${pontuacao} de ${cenarios.length}</strong> — <strong>${nivel}</strong></p>
         <p>${pontuacao === cenarios.length 
           ? "Excelente! Você demonstrou alta capacidade de identificar sinais de fraude digital." 
           : "Atenção: revise os alertas acima e utilize o Checklist de Blindagem abaixo para proteger suas contas."}</p>
-        <button onclick="reiniciarQuiz()" class="btn btn-primary" style="margin-top: 14px;">Refazer Simulação</button>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+          <button onclick="copiarDiagnostico('${nivel}')" class="btn btn-primary" id="btn-copiar-diag">📋 Copiar Comprovante do Teste</button>
+          <button onclick="reiniciarQuiz()" class="btn btn-outline">Refazer Simulação</button>
+        </div>
       </div>
     `;
     return;
@@ -66,25 +75,33 @@ function renderizarCenario() {
   `;
 }
 
+function copiarDiagnostico(nivel) {
+  const resumo = `🛡️ Cidadão Conectado e Seguro (UCSal - Extensão ADS)\nResultado do Simulador: ${pontuacao}/${cenarios.length} acertos\nClassificação: ${nivel}\nTeste realizado em: https://adrianolopesbp.github.io/Cidad-o-Conectado-e-Seguro/`;
+  navigator.clipboard.writeText(resumo).then(() => {
+    const btn = document.getElementById("btn-copiar-diag");
+    btn.textContent = "✅ Comprovante Copiado!";
+    setTimeout(() => { btn.textContent = "📋 Copiar Comprovante do Teste"; }, 2500);
+  });
+}
+
 function avaliarResposta(escolhaUsuario) {
   if (respondeuAtual) return;
   respondeuAtual = true;
 
   const item = cenarios[indiceAtual];
   const acertou = escolhaUsuario === item.ehGolpe;
-
   if (acertou) {
     pontuacao++;
-    scoreDisplay.textContent = `Pontuação: ${pontuacao} / ${cenarios.length}`;
+    quizScoreEl.textContent = `Pontuação: ${pontuacao} / ${cenarios.length}`;
   }
 
   const feedbackEl = document.getElementById("quiz-feedback");
   feedbackEl.innerHTML = `
-    <div class="feedback-box ${acertou ? "feedback-correct" : "feedback-wrong"}">
-      <strong>${acertou ? "✔ Resposta Correta!" : "✖ Atenção — Risco Identificado!"}</strong>
-      <p style="margin-top: 6px; color: inherit;">${item.explicacao}</p>
+    <div class="feedback-box ${acertou ? 'feedback-correct' : 'feedback-wrong'}">
+      <strong>${acertou ? '✔️ Resposta Correta!' : '❌ Atenção ao Sinal de Risco!'}</strong>
+      <p style="margin-top: 6px;">${item.explicacao}</p>
       <button onclick="proximoCenario()" class="btn btn-primary" style="margin-top: 12px;">
-        ${indiceAtual + 1 < cenarios.length ? "Próximo Cenário →" : "Ver Resultado Final"}
+        ${indiceAtual + 1 < cenarios.length ? 'Próximo Cenário →' : 'Ver Resultado Final'}
       </button>
     </div>
   `;
@@ -98,31 +115,23 @@ function proximoCenario() {
 function reiniciarQuiz() {
   indiceAtual = 0;
   pontuacao = 0;
-  scoreDisplay.textContent = `Pontuação: 0 / ${cenarios.length}`;
+  quizScoreEl.textContent = `Pontuação: 0 / ${cenarios.length}`;
   renderizarCenario();
 }
 
 renderizarCenario();
 
-// ==========================================
-// 2. INSPETOR HEURÍSTICO DE LINKS E MENSAGENS
-// ==========================================
+
+// =========================================================
+// MÓDULO 2: INSPETOR HEURÍSTICO DE LINKS E MENSAGENS
+// =========================================================
 const inputSuspeito = document.getElementById("input-suspeito");
 const resultadoAnalise = document.getElementById("resultado-analise");
-
-document.getElementById("btn-exemplo-golpe").addEventListener("click", () => {
-  inputSuspeito.value = "URGENTE: Seu Pix foi bloqueado! Acesse http://banco-seguranca-atualiza.xyz/pix e confirme sua senha em 10 minutos.";
-});
-
-document.getElementById("btn-limpar").addEventListener("click", () => {
-  inputSuspeito.value = "";
-  resultadoAnalise.className = "analysis-result hidden";
-});
 
 document.getElementById("btn-analisar").addEventListener("click", () => {
   const texto = inputSuspeito.value.trim();
   if (!texto) {
-    alert("Cole um link ou mensagem para analisar.");
+    alert("Por favor, cole um link ou texto suspeito para analisar.");
     return;
   }
 
@@ -130,19 +139,22 @@ document.getElementById("btn-analisar").addEventListener("click", () => {
   const alertas = [];
 
   if (textoLower.includes("http://")) {
-    alertas.push("Conexão sem criptografia (HTTP sem cadeado HTTPS).");
+    alertas.push("Conexão insegura detectada (HTTP sem criptografia SSL/HTTPS).");
   }
-  if (/\.(xyz|top|club|online|site|icu|vip|tk|ml)\b/.test(textoLower)) {
-    alertas.push("Extensão de domínio frequentemente usada em campanhas de phishing (.xyz, .top, .online, etc.).");
+  if (/\.(xyz|top|club|info|tk|ml|ga|cf|pw|click|link)\b/.test(textoLower)) {
+    alertas.push("Domínio com extensão frequentemente usada em campanhas de phishing (.xyz, .top, .click, etc.).");
   }
-  if (/(bit\.ly|tinyurl|is\.gd|cutt\.ly|encurtador)/.test(textoLower)) {
-    alertas.push("Uso de encurtador de URL que oculta o destino real do site.");
+  if (/(bit\.ly|tinyurl|cutt\.ly|is\.gd|t\.co)/.test(textoLower)) {
+    alertas.push("Link encurtado detectado: oculta o endereço real de destino.");
   }
-  if (/(urgente|bloqueado|hoje|última chance|2 horas|taxa|estorno|pix|senha|atualize)/.test(textoLower)) {
-    alertas.push("Gatilhos psicológicos de urgência, medo financeiro ou pedido de senha/Pix.");
+  if (/(urgente|bloqueio|bloqueada|imediato|hoje|última chance|expira|multa|cpf irregular)/.test(textoLower)) {
+    alertas.push("Gatilho psicológico de urgência ou medo para forçar decisão impulsiva.");
   }
-  if (/(número novo|troquei de número|meu celular quebrou)/.test(textoLower)) {
-    alertas.push("Padrão típico do golpe de clonagem/falsificação de identidade no WhatsApp.");
+  if (/(número novo|troquei de número|faz um pix|empresta|boleto|prêmio|resgate|taxa)/.test(textoLower)) {
+    alertas.push("Padrão típico de engenharia social financeira (pedido de Pix ou troca de número).");
+  }
+  if (/(senha|token|código sms|cvv|cartão|atualize seus dados)/.test(textoLower)) {
+    alertas.push("Solicitação de credenciais sensíveis (bancos oficiais não pedem senha por link).");
   }
 
   resultadoAnalise.classList.remove("hidden", "risk-high", "risk-medium", "risk-low");
@@ -150,40 +162,66 @@ document.getElementById("btn-analisar").addEventListener("click", () => {
   if (alertas.length >= 2) {
     resultadoAnalise.classList.add("risk-high");
     resultadoAnalise.innerHTML = `
-      <strong>🚨 ALTO RISCO DE GOLPE DETECTADO (${alertas.length} sinais encontrados)</strong>
+      <strong>🚨 ALTO RISCO DE GOLPE DETECTADO (${alertas.length} indicadores)</strong>
       <ul>${alertas.map(a => `<li>${a}</li>`).join("")}</ul>
-      <p style="margin-top: 8px; color: inherit;"><strong>Recomendação:</strong> Não clique no link, não responda e bloqueie o remetente.</p>
+      <p style="margin-top: 10px;"><strong>Recomendação:</strong> Não clique no link, não responda e não realize transferências.</p>
     `;
   } else if (alertas.length === 1) {
     resultadoAnalise.classList.add("risk-medium");
     resultadoAnalise.innerHTML = `
-      <strong>⚠️ ATENÇÃO — SINAL DE ALERTA ENCONTRADO</strong>
+      <strong>⚠️ ATENÇÃO: SINAL DE ALERTA IDENTIFICADO</strong>
       <ul><li>${alertas[0]}</li></ul>
-      <p style="margin-top: 8px; color: inherit;"><strong>Recomendação:</strong> Confirme a informação diretamente no aplicativo ou site oficial antes de agir.</p>
+      <p style="margin-top: 10px;"><strong>Recomendação:</strong> Confirme a veracidade por um canal oficial antes de prosseguir.</p>
     `;
   } else {
     resultadoAnalise.classList.add("risk-low");
     resultadoAnalise.innerHTML = `
-      <strong>✅ NENHUM PADRÃO ÓBVIO DE FRAUDE DETECTADO</strong>
-      <p style="margin-top: 6px; color: inherit;">Mesmo sem alertas automáticos, nunca informe senhas, códigos SMS ou transfira valores sob pressão.</p>
+      <strong>✅ NENHUM INDICADOR ÓBVIO DE PHISHING ENCONTRADO</strong>
+      <p style="margin-top: 6px;">Mesmo sem alertas automáticos, mantenha a cautela e nunca compartilhe senhas ou códigos SMS.</p>
     `;
   }
 });
 
-// ==========================================
-// 3. CHECKLIST DE BLINDAGEM DIGITAL
-// ==========================================
+document.getElementById("btn-exemplo-golpe").addEventListener("click", () => {
+  inputSuspeito.value = "URGENTE: Seu CPF encontra-se irregular e sua conta será bloqueada hoje. Atualize seus dados agora: http://regulariza-cpf-gov.xyz";
+  document.getElementById("btn-analisar").click();
+});
+
+document.getElementById("btn-limpar").addEventListener("click", () => {
+  inputSuspeito.value = "";
+  resultadoAnalise.classList.add("hidden");
+});
+
+
+// =========================================================
+// MÓDULO 3: CHECKLIST INTERATIVO COM PERSISTÊNCIA LOCAL
+// =========================================================
 const checkboxes = document.querySelectorAll(".security-check");
-const progressFill = document.getElementById("progress-fill");
 const progressText = document.getElementById("progress-text");
+const progressFill = document.getElementById("progress-fill");
 
 function atualizarProgresso() {
   const total = checkboxes.length;
-  const marcados = document.querySelectorAll(".security-check:checked").length;
+  const marcados = Array.from(checkboxes).filter(cb => cb.checked).length;
   const percentual = Math.round((marcados / total) * 100);
 
+  progressText.textContent = `${percentual}% Protegido`;
   progressFill.style.width = `${percentual}%`;
-  progressText.textContent = `${percentual}% Protegido (${marcados}/${total})`;
+
+  const estado = Array.from(checkboxes).map(cb => cb.checked);
+  localStorage.setItem("checklist_cidadao_seguro", JSON.stringify(estado));
+}
+
+function carregarChecklist() {
+  const salvo = localStorage.getItem("checklist_cidadao_seguro");
+  if (salvo) {
+    const estado = JSON.parse(salvo);
+    checkboxes.forEach((cb, idx) => {
+      if (estado[idx]) cb.checked = true;
+    });
+  }
+  atualizarProgresso();
 }
 
 checkboxes.forEach(cb => cb.addEventListener("change", atualizarProgresso));
+carregarChecklist();
