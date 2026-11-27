@@ -1,21 +1,23 @@
 :root {
-  --ucsal-blue: #003366;
-  --ucsal-blue-dark: #002244;
-  --ucsal-gold: #D4AF37;
-  --ucsal-gold-hover: #B8962E;
-  --bg-page: #F4F7FA;
-  --bg-card: #FFFFFF;
-  --text-main: #1E293B;
+  --navy-dark: #091e3a;
+  --blue-primary: #003b7a;
+  --blue-mid: #0052a5;
+  --gold: #eab308;
+  --gold-hover: #ca9a04;
+  --bg-page: #f1f5f9;
+  --bg-card: #ffffff;
+  --text-main: #0f172a;
   --text-muted: #475569;
-  --border-color: #E2E8F0;
-  --danger: #DC2626;
-  --danger-bg: #FEF2F2;
-  --warning: #D97706;
-  --warning-bg: #FFFBEB;
-  --success: #16A34A;
-  --success-bg: #F0FDF4;
-  --radius: 12px;
-  --shadow: 0 4px 16px rgba(0, 51, 102, 0.06);
+  --border-light: #e2e8f0;
+  --success-bg: #ecfdf5;
+  --success-border: #10b981;
+  --success-text: #065f46;
+  --danger-bg: #fef2f2;
+  --danger-border: #ef4444;
+  --danger-text: #991b1b;
+  --warning-bg: #fffbeb;
+  --warning-border: #f59e0b;
+  --warning-text: #92400e;
 }
 
 * {
@@ -29,7 +31,7 @@ html {
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
   background-color: var(--bg-page);
   color: var(--text-main);
   line-height: 1.6;
@@ -41,110 +43,112 @@ body {
   padding: 0 20px;
 }
 
-.academic-header {
-  background-color: var(--ucsal-blue-dark);
-  color: #FFFFFF;
-  border-bottom: 3px solid var(--ucsal-gold);
-  padding: 14px 0;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
 }
 
-.header-content {
+.hidden {
+  display: none !important;
+}
+
+/* Cabeçalho Institucional */
+.topbar {
+  background-color: var(--navy-dark);
+  color: #ffffff;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.topbar-inner {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
   gap: 16px;
+  flex-wrap: wrap;
 }
 
-.ucsal-logo-box {
+.brand {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
-.ucsal-brasao-img {
-  height: 58px;
+.brand-logo {
+  height: 44px;
   width: auto;
-  background-color: #FFFFFF;
+  background: #ffffff;
   padding: 4px 6px;
   border-radius: 6px;
-  object-fit: contain;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
 }
 
-.ucsal-titles {
-  display: flex;
-  flex-direction: column;
-}
-
-.ucsal-sigla {
-  font-weight: 800;
-  font-size: 1.35rem;
-  letter-spacing: 0.5px;
+.brand-title {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
   line-height: 1.1;
 }
 
-.ucsal-nome {
-  font-size: 0.85rem;
-  color: #CBD5E1;
+.brand-subtitle {
+  display: block;
+  font-size: 0.8rem;
+  color: #cbd5e1;
 }
 
 .student-badge {
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(212, 175, 55, 0.4);
-  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 8px;
-  text-align: right;
+  padding: 8px 14px;
+  font-size: 0.82rem;
 }
 
 .badge-tag {
   display: inline-block;
-  font-size: 0.72rem;
+  color: var(--gold);
   font-weight: 700;
-  text-transform: uppercase;
-  color: var(--ucsal-gold);
-  letter-spacing: 0.5px;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
 }
 
-.student-name {
-  font-size: 0.88rem;
-  margin-top: 2px;
-}
-
-.student-id {
-  font-size: 0.78rem;
-  color: #CBD5E1;
-}
-
+/* Hero Section */
 .hero {
-  background: linear-gradient(135deg, var(--ucsal-blue) 0%, #004C99 100%);
-  color: #FFFFFF;
-  padding: 56px 0;
+  background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-mid) 100%);
+  color: #ffffff;
+  padding: 48px 0 54px;
   text-align: center;
+}
+
+.hero-inner {
+  max-width: 720px;
 }
 
 .hero-pill {
   display: inline-block;
   background: rgba(255, 255, 255, 0.14);
-  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 5px 14px;
   border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.82rem;
+  font-weight: 500;
   margin-bottom: 16px;
 }
 
 .hero h1 {
-  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-size: 2.2rem;
   font-weight: 800;
   margin-bottom: 14px;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.02em;
 }
 
-.hero-subtitle {
-  max-width: 680px;
-  margin: 0 auto 28px;
+.hero-desc {
   font-size: 1.05rem;
-  color: #E2E8F0;
+  color: #e2e8f0;
+  margin-bottom: 26px;
 }
 
 .hero-actions {
@@ -154,120 +158,159 @@ body {
   flex-wrap: wrap;
 }
 
+/* Navegação Rápida */
 .quick-nav {
-  background: #FFFFFF;
-  border-bottom: 1px solid var(--border-color);
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-light);
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 50;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
 }
 
-.nav-links {
+.quick-nav-inner {
   display: flex;
-  gap: 24px;
-  overflow-x: auto;
+  justify-content: center;
+  gap: 20px;
   padding: 12px 20px;
-}
-
-.nav-links a {
-  text-decoration: none;
-  color: var(--ucsal-blue);
-  font-weight: 600;
-  font-size: 0.9rem;
+  overflow-x: auto;
   white-space: nowrap;
 }
 
-.nav-links a:hover {
-  color: var(--ucsal-gold-hover);
+.quick-nav a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: color 0.15s;
 }
 
-.main-grid {
-  padding: 36px 20px 60px;
+.quick-nav a:hover {
+  color: var(--blue-primary);
+}
+
+/* Cards e Módulos */
+.main-content {
+  padding: 32px 20px 48px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 24px;
 }
 
-.card-module {
+.card {
   background: var(--bg-card);
-  border-radius: var(--radius);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
   padding: 28px;
-  box-shadow: var(--shadow);
-  border: 1px solid var(--border-color);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  scroll-margin-top: 64px;
 }
 
-.module-header {
+.card-emergency {
+  border: 1.5px solid #fecaca;
+}
+
+.card-header-row {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
+  gap: 12px;
   flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 22px;
+  margin-bottom: 10px;
 }
 
-.step-badge {
+.module-pill {
   display: inline-block;
-  background: #E0F2FE;
-  color: var(--ucsal-blue);
+  background: #eff6ff;
+  color: var(--blue-primary);
   font-size: 0.78rem;
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 6px;
-  margin-bottom: 8px;
 }
 
-.card-module h2 {
+.module-pill-danger {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.score-pill {
+  background: var(--navy-dark);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.card h2 {
   font-size: 1.4rem;
-  color: var(--ucsal-blue-dark);
+  font-weight: 700;
   margin-bottom: 4px;
 }
 
-.card-module p {
+.card-subtitle {
   color: var(--text-muted);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
+  margin-bottom: 20px;
+}
+
+/* Botões */
+.btn-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 11px 20px;
+  gap: 6px;
+  padding: 10px 18px;
   border-radius: 8px;
+  font-size: 0.92rem;
   font-weight: 600;
-  font-size: 0.95rem;
   cursor: pointer;
-  border: none;
+  border: 1px solid transparent;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: all 0.15s ease;
+}
+
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 0.86rem;
+  margin-top: 12px;
 }
 
 .btn-primary {
-  background-color: var(--ucsal-gold);
-  color: var(--ucsal-blue-dark);
+  background: var(--gold);
+  color: #0f172a;
 }
 
 .btn-primary:hover {
-  background-color: var(--ucsal-gold-hover);
+  background: var(--gold-hover);
+}
+
+.btn-outline-light {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.22);
 }
 
 .btn-secondary {
-  background-color: rgba(255, 255, 255, 0.16);
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: #ffffff;
+  color: var(--text-main);
+  border-color: #cbd5e1;
 }
 
 .btn-secondary:hover {
-  background-color: rgba(255, 255, 255, 0.26);
-}
-
-.btn-outline {
-  background-color: #FFFFFF;
-  color: var(--ucsal-blue);
-  border: 1px solid var(--ucsal-blue);
-}
-
-.btn-outline:hover {
-  background-color: #F0F7FF;
+  background: #f8fafc;
 }
 
 .btn-ghost {
@@ -276,484 +319,330 @@ body {
 }
 
 .btn-ghost:hover {
-  background: #F1F5F9;
+  background: #f1f5f9;
 }
 
-.score-pill {
-  background: var(--ucsal-blue);
-  color: #FFFFFF;
-  font-weight: 700;
-  padding: 8px 16px;
-  border-radius: 999px;
-  font-size: 0.9rem;
+.btn-danger-soft {
+  background: #ffffff;
+  color: #b91c1c;
+  border-color: #cbd5e1;
 }
 
-.scenario-card {
-  background: #F8FAFC;
-  border-left: 4px solid var(--ucsal-blue);
-  padding: 18px;
-  border-radius: 8px;
-  margin-bottom: 18px;
+.btn-danger-soft:hover {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
 }
 
-.scenario-channel {
-  font-size: 0.8rem;
+.btn-success-soft {
+  background: #ffffff;
+  color: #047857;
+  border-color: #cbd5e1;
+}
+
+.btn-success-soft:hover {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+/* Simulador */
+.scenario-box {
+  background: #f8fafc;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.scenario-context {
+  display: block;
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--text-muted);
   text-transform: uppercase;
-  margin-bottom: 6px;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
 }
 
 .scenario-text {
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   font-weight: 500;
   color: var(--text-main);
 }
 
-.quiz-options {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
 .feedback-box {
   margin-top: 16px;
-  padding: 16px;
-  border-radius: 8px;
-  font-size: 0.95rem;
+  padding: 16px 18px;
+  border-radius: 10px;
+  border: 1px solid;
+  font-size: 0.93rem;
 }
 
-.feedback-correct {
+.feedback-box.correct {
   background: var(--success-bg);
-  border: 1px solid #BBF7D0;
-  color: #14532D;
+  border-color: var(--success-border);
+  color: var(--success-text);
 }
 
-.feedback-wrong {
+.feedback-box.wrong {
   background: var(--danger-bg);
-  border: 1px solid #FECACA;
-  color: #7F1D1D;
+  border-color: var(--danger-border);
+  color: var(--danger-text);
 }
 
-.analyzer-form textarea {
+.feedback-box strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.98rem;
+}
+
+.final-box {
+  background: #f8fafc;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 22px;
+}
+
+.final-box h3 {
+  margin-bottom: 8px;
+  color: var(--blue-primary);
+}
+
+.copy-status {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #047857;
+}
+
+/* Inspetor */
+textarea {
   width: 100%;
-  padding: 14px;
-  border: 1.5px solid #CBD5E1;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
   border-radius: 8px;
   font-family: inherit;
-  font-size: 0.98rem;
+  font-size: 0.95rem;
   resize: vertical;
-  margin-bottom: 12px;
+  color: var(--text-main);
 }
 
-.analyzer-form textarea:focus {
-  outline: none;
-  border-color: var(--ucsal-blue);
+textarea:focus {
+  outline: 2px solid var(--blue-mid);
+  border-color: transparent;
 }
 
-.analyzer-buttons {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.analysis-result {
+.inspector-result {
   margin-top: 18px;
-  padding: 18px;
-  border-radius: 8px;
+  padding: 18px 20px;
+  border-radius: 10px;
+  border: 1px solid;
+  font-size: 0.92rem;
 }
 
-.analysis-result.hidden {
-  display: none;
-}
-
-.risk-high {
+.inspector-result.high {
   background: var(--danger-bg);
-  border-left: 5px solid var(--danger);
-  color: #7F1D1D;
+  border-color: var(--danger-border);
+  color: var(--danger-text);
 }
 
-.risk-medium {
+.inspector-result.medium {
   background: var(--warning-bg);
-  border-left: 5px solid var(--warning);
-  color: #78350F;
+  border-color: var(--warning-border);
+  color: var(--warning-text);
 }
 
-.risk-low {
+.inspector-result.low {
   background: var(--success-bg);
-  border-left: 5px solid var(--success);
-  color: #14532D;
+  border-color: var(--success-border);
+  color: var(--success-text);
 }
 
-.analysis-result ul {
-  margin-top: 10px;
-  padding-left: 20px;
+.inspector-result ul {
+  margin: 10px 0 12px 20px;
 }
 
+.inspector-result li {
+  margin-bottom: 4px;
+}
+
+/* Checklist */
 .progress-wrapper {
-  min-width: 180px;
-}
-
-#progress-text {
-  display: block;
-  font-weight: 700;
-  font-size: 0.88rem;
-  color: var(--ucsal-blue);
-  margin-bottom: 6px;
+  min-width: 170px;
   text-align: right;
 }
 
-.progress-bar {
-  width: 100%;
-  height: 10px;
-  background: #E2E8F0;
+.progress-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.progress-track {
+  height: 8px;
+  background: #e2e8f0;
   border-radius: 999px;
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
-  width: 0%;
-  background: var(--success);
-  transition: width 0.3s ease;
+  background: #10b981;
+  transition: width 0.25s ease;
 }
 
-.checklist-items {
+.checklist-list {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.check-card {
+.check-item {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
-  padding: 16px;
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background 0.15s;
 }
 
-.check-card:hover {
-  background: #F8FAFC;
+.check-item:hover {
+  background: #f8fafc;
 }
 
-.check-card input[type="checkbox"] {
-  width: 20px;
-  height: 20px;
-  margin-top: 3px;
-  accent-color: var(--ucsal-blue);
+.check-item input[type="checkbox"] {
+  margin-top: 4px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue-primary);
+  cursor: pointer;
 }
 
-.check-info strong {
+.check-content strong {
   display: block;
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   color: var(--text-main);
 }
 
-.check-info span {
-  font-size: 0.88rem;
+.check-content span {
+  display: block;
+  font-size: 0.86rem;
   color: var(--text-muted);
 }
 
-.emergency-module {
-  border-left: 5px solid var(--danger);
-}
-
-.emergency-badge {
-  background-color: var(--danger-bg);
-  color: var(--danger);
-}
-
+/* Plano de Emergência */
 .emergency-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
 }
 
 .emergency-step {
+  background: #fffafa;
+  border: 1px solid #fee2e2;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.step-header {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  background-color: #FFFBFB;
-  border: 1px solid #FECACA;
-  padding: 16px;
-  border-radius: 8px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
 }
 
 .step-number {
-  background-color: var(--danger);
-  color: #FFFFFF;
-  font-weight: 800;
-  min-width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.9rem;
-  margin-top: 2px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
 }
 
-.emergency-step strong {
-  display: block;
-  color: #7F1D1D;
-  font-size: 0.96rem;
-  margin-bottom: 4px;
+.step-header h3 {
+  font-size: 1rem;
+  color: #991b1b;
 }
 
 .emergency-step p {
   font-size: 0.88rem;
   color: var(--text-muted);
-  line-height: 1.5;
+}
+
+.emergency-link {
+  color: #b91c1c;
+  text-decoration: underline;
+}
+
+.emergency-link:hover {
+  color: #7f1d1d;
+}
+
+/* Ficha Técnica */
+.about-text {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
 }
 
 .tech-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 16px;
 }
 
 .tech-tags span {
-  background: #F1F5F9;
-  color: var(--ucsal-blue);
-  font-size: 0.82rem;
+  background: #f1f5f9;
+  border: 1px solid var(--border-light);
+  color: var(--text-main);
+  font-size: 0.8rem;
   font-weight: 600;
   padding: 5px 12px;
   border-radius: 6px;
 }
 
-.site-footer {
-  background: var(--ucsal-blue-dark);
-  color: #CBD5E1;
+/* Rodapé */
+.footer {
+  background: var(--navy-dark);
+  color: #cbd5e1;
   text-align: center;
   padding: 24px 20px;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
 }
 
-@media (max-width: 640px) {
-  .student-badge {
-    text-align: left;
-    width: 100%;
-  }
-}
-2. Arquivo script.js (Cole inteiro no script.js)
-JavaScript
-const cenarios = [
-  {
-    canal: "WhatsApp • Número Desconhecido com Foto Familiar",
-    mensagem: "Oi mãe/pai, meu celular caiu e quebrou a tela, esse aqui é meu número novo. Preciso pagar um boleto urgente hoje e meu app do banco não abre aqui, consegue fazer um Pix de R$ 850 e amanhã te devolvo?",
-    ehGolpe: true,
-    explicacao: "Clássico golpe do 'falso parente'. Golpistas pegam a foto do perfil da vítima, criam senso de urgência e pedem Pix para conta de terceiros. Sempre ligue para o número antigo ou faça chamada de vídeo antes de transferir."
-  },
-  {
-    canal: "SMS • Suposta Central de Segurança Bancária",
-    mensagem: "CAIXA INFORMA: Compra de R$ 2.490,00 aprovada em seu cartão. Caso não reconheça, cancele imediatamente acessando: http://caixa-atendimento-seguro.xyz",
-    ehGolpe: true,
-    explicacao: "Tentativa de Phishing. Bancos nunca enviam links encurtados ou domínios terminados em '.xyz' por SMS para cancelar compras. Na dúvida, abra o aplicativo oficial do banco."
-  },
-  {
-    canal: "E-mail Institucional • Autenticação Oficial",
-    mensagem: "Seu código de verificação de duas etapas foi solicitado. Nunca compartilhe este código com ninguém, nem mesmo com funcionários da empresa.",
-    ehGolpe: false,
-    explicacao: "Mensagem legítima de alerta de segurança. Ela não pede cliques em links externos nem solicita dados pessoais, apenas informa sobre o código que você mesmo pediu."
-  },
-  {
-    canal: "Instagram • Promoção de Pix Premiado",
-    mensagem: "PARABÉNS! Você foi selecionado no nosso Pix Solidário! Envie uma taxa de confirmação de R$ 50,00 via Pix agora e receba R$ 1.500,00 na hora na sua conta!",
-    ehGolpe: true,
-    explicacao: "Golpe do 'Urubu do Pix' / falsa promoção. Nenhuma promoção legítima exige pagamento antecipado para liberar um prêmio."
-  }
-];
-
-let indiceAtual = 0;
-let pontuacao = 0;
-let respondeuAtual = false;
-
-const quizContainer = document.getElementById("quiz-container");
-const quizScoreEl = document.getElementById("quiz-score");
-
-function renderizarCenario() {
-  if (indiceAtual >= cenarios.length) {
-    const nivel = pontuacao === cenarios.length
-      ? "Blindado (Alto nível de percepção de risco)"
-      : pontuacao >= 2
-      ? "Atenção Moderada (Requer revisão dos alertas)"
-      : "Vulnerável (Recomendado aplicar o Checklist imediatamente)";
-
-    quizContainer.innerHTML = `
-      <div class="scenario-card">
-        <h3>Diagnóstico Concluído!</h3>
-        <p style="margin: 8px 0;">Pontuação obtida: <strong>${pontuacao} de ${cenarios.length}</strong> — <strong>${nivel}</strong></p>
-        <p>${pontuacao === cenarios.length 
-          ? "Excelente! Você demonstrou alta capacidade de identificar sinais de fraude digital." 
-          : "Atenção: revise os alertas acima e utilize o Checklist de Blindagem abaixo para proteger suas contas."}</p>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
-          <button onclick="copiarDiagnostico('${nivel}')" class="btn btn-primary" id="btn-copiar-diag">📋 Copiar Comprovante do Teste</button>
-          <button onclick="reiniciarQuiz()" class="btn btn-outline">Refazer Simulação</button>
-        </div>
-      </div>
-    `;
-    return;
-  }
-
-  respondeuAtual = false;
-  const item = cenarios[indiceAtual];
-
-  quizContainer.innerHTML = `
-    <div class="scenario-card">
-      <div class="scenario-channel">Cenário ${indiceAtual + 1} de ${cenarios.length} • ${item.canal}</div>
-      <div class="scenario-text">"${item.mensagem}"</div>
-    </div>
-    <div class="quiz-options">
-      <button onclick="avaliarResposta(true)" class="btn btn-outline">🚨 É Golpe / Fraude</button>
-      <button onclick="avaliarResposta(false)" class="btn btn-outline">✅ Mensagem Legítima</button>
-    </div>
-    <div id="quiz-feedback"></div>
-  `;
+.footer a {
+  color: var(--gold);
+  text-decoration: none;
 }
 
-function copiarDiagnostico(nivel) {
-  const resumo = `🛡️ Cidadão Conectado e Seguro (UCSal - Extensão ADS)\nResultado do Simulador: ${pontuacao}/${cenarios.length} acertos\nClassificação: ${nivel}\nTeste realizado em: https://adrianolopesbp.github.io/Cidad-o-Conectado-e-Seguro/`;
-  navigator.clipboard.writeText(resumo).then(() => {
-    const btn = document.getElementById("btn-copiar-diag");
-    btn.textContent = "✅ Comprovante Copiado!";
-    setTimeout(() => { btn.textContent = "📋 Copiar Comprovante do Teste"; }, 2500);
-  });
+.footer a:hover {
+  text-decoration: underline;
 }
 
-function avaliarResposta(escolhaUsuario) {
-  if (respondeuAtual) return;
-  respondeuAtual = true;
-
-  const item = cenarios[indiceAtual];
-  const acertou = escolhaUsuario === item.ehGolpe;
-  if (acertou) {
-    pontuacao++;
-    quizScoreEl.textContent = `Pontuação: ${pontuacao} / ${cenarios.length}`;
+/* Responsividade Mobile */
+@media (max-width: 700px) {
+  .hero h1 {
+    font-size: 1.7rem;
   }
 
-  const feedbackEl = document.getElementById("quiz-feedback");
-  feedbackEl.innerHTML = `
-    <div class="feedback-box ${acertou ? 'feedback-correct' : 'feedback-wrong'}">
-      <strong>${acertou ? '✔️ Resposta Correta!' : '❌ Atenção ao Sinal de Risco!'}</strong>
-      <p style="margin-top: 6px;">${item.explicacao}</p>
-      <button onclick="proximoCenario()" class="btn btn-primary" style="margin-top: 12px;">
-        ${indiceAtual + 1 < cenarios.length ? 'Próximo Cenário →' : 'Ver Resultado Final'}
-      </button>
-    </div>
-  `;
+  .emergency-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .quick-nav-inner {
+    justify-content: flex-start;
+  }
 }
-
-function proximoCenario() {
-  indiceAtual++;
-  renderizarCenario();
-}
-
-function reiniciarQuiz() {
-  indiceAtual = 0;
-  pontuacao = 0;
-  quizScoreEl.textContent = `Pontuação: 0 / ${cenarios.length}`;
-  renderizarCenario();
-}
-
-renderizarCenario();
-
-const inputSuspeito = document.getElementById("input-suspeito");
-const resultadoAnalise = document.getElementById("resultado-analise");
-
-document.getElementById("btn-analisar").addEventListener("click", () => {
-  const texto = inputSuspeito.value.trim();
-  if (!texto) {
-    alert("Por favor, cole um link ou texto suspeito para analisar.");
-    return;
-  }
-
-  const textoLower = texto.toLowerCase();
-  const alertas = [];
-
-  if (textoLower.includes("http://")) {
-    alertas.push("Conexão insegura detectada (HTTP sem criptografia SSL/HTTPS).");
-  }
-  if (/\.(xyz|top|club|info|tk|ml|ga|cf|pw|click|link)\b/.test(textoLower)) {
-    alertas.push("Domínio com extensão frequentemente usada em campanhas de phishing (.xyz, .top, .click, etc.).");
-  }
-  if (/(bit\.ly|tinyurl|cutt\.ly|is\.gd|t\.co)/.test(textoLower)) {
-    alertas.push("Link encurtado detectado: oculta o endereço real de destino.");
-  }
-  if (/(urgente|bloqueio|bloqueada|imediato|hoje|última chance|expira|multa|cpf irregular)/.test(textoLower)) {
-    alertas.push("Gatilho psicológico de urgência ou medo para forçar decisão impulsiva.");
-  }
-  if (/(número novo|troquei de número|faz um pix|empresta|boleto|prêmio|resgate|taxa)/.test(textoLower)) {
-    alertas.push("Padrão típico de engenharia social financeira (pedido de Pix ou troca de número).");
-  }
-  if (/(senha|token|código sms|cvv|cartão|atualize seus dados)/.test(textoLower)) {
-    alertas.push("Solicitação de credenciais sensíveis (bancos oficiais não pedem senha por link).");
-  }
-
-  resultadoAnalise.classList.remove("hidden", "risk-high", "risk-medium", "risk-low");
-
-  if (alertas.length >= 2) {
-    resultadoAnalise.classList.add("risk-high");
-    resultadoAnalise.innerHTML = `
-      <strong>🚨 ALTO RISCO DE GOLPE DETECTADO (${alertas.length} indicadores)</strong>
-      <ul>${alertas.map(a => `<li>${a}</li>`).join("")}</ul>
-      <p style="margin-top: 10px;"><strong>Recomendação:</strong> Não clique no link, não responda e não realize transferências.</p>
-    `;
-  } else if (alertas.length === 1) {
-    resultadoAnalise.classList.add("risk-medium");
-    resultadoAnalise.innerHTML = `
-      <strong>⚠️ ATENÇÃO: SINAL DE ALERTA IDENTIFICADO</strong>
-      <ul><li>${alertas[0]}</li></ul>
-      <p style="margin-top: 10px;"><strong>Recomendação:</strong> Confirme a veracidade por um canal oficial antes de prosseguir.</p>
-    `;
-  } else {
-    resultadoAnalise.classList.add("risk-low");
-    resultadoAnalise.innerHTML = `
-      <strong>✅ NENHUM INDICADOR ÓBVIO DE PHISHING ENCONTRADO</strong>
-      <p style="margin-top: 6px;">Mesmo sem alertas automáticos, mantenha a cautela e nunca compartilhe senhas ou códigos SMS.</p>
-    `;
-  }
-});
-
-document.getElementById("btn-exemplo-golpe").addEventListener("click", () => {
-  inputSuspeito.value = "URGENTE: Seu CPF encontra-se irregular e sua conta será bloqueada hoje. Atualize seus dados agora: http://regulariza-cpf-gov.xyz";
-  document.getElementById("btn-analisar").click();
-});
-
-document.getElementById("btn-limpar").addEventListener("click", () => {
-  inputSuspeito.value = "";
-  resultadoAnalise.classList.add("hidden");
-});
-
-const checkboxes = document.querySelectorAll(".security-check");
-const progressText = document.getElementById("progress-text");
-const progressFill = document.getElementById("progress-fill");
-
-function atualizarProgresso() {
-  const total = checkboxes.length;
-  const marcados = Array.from(checkboxes).filter(cb => cb.checked).length;
-  const percentual = Math.round((marcados / total) * 100);
-
-  progressText.textContent = `${percentual}% Protegido`;
-  progressFill.style.width = `${percentual}%`;
-
-  const estado = Array.from(checkboxes).map(cb => cb.checked);
-  localStorage.setItem("checklist_cidadao_seguro", JSON.stringify(estado));
-}
-
-function carregarChecklist() {
-  const salvo = localStorage.getItem("checklist_cidadao_seguro");
-  if (salvo) {
-    const estado = JSON.parse(salvo);
-    checkboxes.forEach((cb, idx) => {
-      if (estado[idx]) cb.checked = true;
-    });
-  }
-  atualizarProgresso();
-}
-
-checkboxes.forEach(cb => cb.addEventListener("change", atualizarProgresso));
-carregarChecklist();
