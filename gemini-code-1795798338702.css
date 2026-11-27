@@ -1,0 +1,480 @@
+:root {
+  --ucsal-blue: #003366;
+  --ucsal-blue-dark: #002244;
+  --ucsal-gold: #D4AF37;
+  --ucsal-gold-light: #F7EED3;
+  --bg-page: #F4F6F9;
+  --bg-card: #FFFFFF;
+  --text-main: #1E293B;
+  --text-muted: #475569;
+  --border-color: #E2E8F0;
+  --success: #15803D;
+  --success-bg: #DCFCE7;
+  --danger: #B91C1C;
+  --danger-bg: #FEE2E2;
+  --warning: #B45309;
+  --warning-bg: #FEF3C7;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Cabeçalho Institucional UCSal */
+.academic-header {
+  background-color: var(--ucsal-blue-dark);
+  color: #FFFFFF;
+  border-bottom: 4px solid var(--ucsal-gold);
+  padding: 16px 0;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.ucsal-logo-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ucsal-titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.ucsal-sigla {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #FFFFFF;
+  line-height: 1.1;
+}
+
+.ucsal-nome {
+  font-size: 0.85rem;
+  color: var(--ucsal-gold);
+  font-weight: 500;
+}
+
+.student-badge {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-align: right;
+}
+
+.badge-tag {
+  display: inline-block;
+  background-color: var(--ucsal-gold);
+  color: var(--ucsal-blue-dark);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 4px;
+}
+
+.student-name {
+  font-size: 0.92rem;
+  color: #FFFFFF;
+}
+
+.student-id {
+  font-size: 0.8rem;
+  color: #CBD5E1;
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(135deg, var(--ucsal-blue) 0%, #004B8D 100%);
+  color: #FFFFFF;
+  padding: 48px 0;
+  text-align: center;
+}
+
+.hero-pill {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-size: 2.3rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.hero-subtitle {
+  max-width: 680px;
+  margin: 0 auto 24px;
+  color: #E2E8F0;
+  font-size: 1.05rem;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Botões */
+.btn {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background-color: var(--ucsal-gold);
+  color: var(--ucsal-blue-dark);
+}
+
+.btn-primary:hover {
+  background-color: #E5C158;
+}
+
+.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--ucsal-blue);
+  border: 1px solid var(--ucsal-blue);
+}
+
+.btn-ghost {
+  background-color: #E2E8F0;
+  color: var(--text-main);
+}
+
+/* Navegação Rápida */
+.quick-nav {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  padding: 12px 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--ucsal-blue);
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.nav-links a:hover {
+  text-decoration: underline;
+}
+
+/* Módulos Principais */
+.main-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 32px 20px 56px;
+}
+
+.card-module {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.module-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.step-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ucsal-blue);
+  background-color: #E0E7FF;
+  padding: 3px 10px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.card-module h2 {
+  font-size: 1.4rem;
+  color: var(--ucsal-blue-dark);
+  margin-bottom: 4px;
+}
+
+.card-module p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Simulador / Quiz */
+.score-pill {
+  background-color: var(--ucsal-blue);
+  color: #FFFFFF;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.scenario-card {
+  background-color: #F8FAFC;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--ucsal-blue);
+  padding: 18px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.scenario-channel {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.scenario-text {
+  font-size: 1.05rem;
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.quiz-options {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.feedback-box {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.feedback-correct {
+  background-color: var(--success-bg);
+  color: var(--success);
+  border: 1px solid #86EFAC;
+}
+
+.feedback-wrong {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid #FCA5A5;
+}
+
+/* Inspetor de Links */
+.analyzer-form textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+  resize: vertical;
+}
+
+.analyzer-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.analysis-result {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 8px;
+}
+
+.analysis-result.hidden {
+  display: none;
+}
+
+.risk-high {
+  background-color: var(--danger-bg);
+  border: 1px solid #FCA5A5;
+  color: #7F1D1D;
+}
+
+.risk-medium {
+  background-color: var(--warning-bg);
+  border: 1px solid #FCD34D;
+  color: #78350F;
+}
+
+.risk-low {
+  background-color: var(--success-bg);
+  border: 1px solid #86EFAC;
+  color: #14532D;
+}
+
+.analysis-result ul {
+  margin-top: 8px;
+  padding-left: 20px;
+}
+
+/* Checklist */
+.progress-wrapper {
+  min-width: 200px;
+}
+
+#progress-text {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ucsal-blue);
+  margin-bottom: 4px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background-color: #E2E8F0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--success);
+  transition: width 0.3s ease;
+}
+
+.checklist-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.check-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.check-card:hover {
+  background-color: #F8FAFC;
+}
+
+.check-card input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--ucsal-blue);
+}
+
+.check-info strong {
+  display: block;
+  color: var(--text-main);
+  font-size: 0.98rem;
+}
+
+.check-info span {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* Ficha Acadêmica e Rodapé */
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.tech-tags span {
+  background-color: #F1F5F9;
+  color: var(--ucsal-blue-dark);
+  border: 1px solid #CBD5E1;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.site-footer {
+  background-color: var(--ucsal-blue-dark);
+  color: #CBD5E1;
+  text-align: center;
+  padding: 24px 0;
+  font-size: 0.88rem;
+  border-top: 3px solid var(--ucsal-gold);
+}
+
+.site-footer strong {
+  color: #FFFFFF;
+}
+
+@media (max-width: 640px) {
+  .student-badge {
+    text-align: left;
+    width: 100%;
+  }
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+}
